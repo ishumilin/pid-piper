@@ -30,6 +30,10 @@ running locally on your machine.
 </p>
 
 <p align="center">
+  <a href="https://apps.apple.com/app/pid-piper/id6782126510">
+    <img alt="Download on the App Store" src="./.github/assets/app-store.svg" height="44">
+  </a>
+  &nbsp;&nbsp;
   <a href="https://apps.apple.com/ch/app/pid-piper/id6782126510">
     <img alt="Download on the Mac App Store" src="./.github/assets/mac-app-store.svg" height="44">
   </a>
