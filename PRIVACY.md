@@ -1,50 +1,107 @@
-# PID Piper – Privacy Policy
+# PID Piper privacy notice
 
-_Last updated: 2026-06-19_
+Updated 24 October 2026. This notice describes the current source changes. Older
+installed releases can behave differently until updated. PID Piper is a desktop
+and tablet app for analysing Betaflight and INAV Blackbox flight logs. The app is
+operated by ishumilin. Privacy enquiries: pid-piper@shumil.in.
 
+## Local files and settings
 
-PID Piper is a desktop application that analyzes drone Blackbox flight logs
-locally on your computer. We respect your privacy and collect the minimum
-amount of data necessary to operate and improve the app.
+The app decodes and analyses the files you choose on your device. The decoder
+does not upload those files or download an external decoder. Exports and the
+mobile share sheet are user-initiated. A destination you select can have its own
+storage or synchronisation policy. Local settings include language, update
+channel, an installation UUID and cached entitlement responses. Removing the app
+may leave its settings or exported files behind; delete them separately if needed.
 
-## 1. What we process locally
-- The Blackbox log files you open. **They never leave your computer.**
-- Log decoding is performed entirely in-process by PID Piper's built-in
-  decoder. **No data leaves your computer during decoding, and no decoded
-  files are written to disk unless you explicitly export a CSV.**
+## Optional usage analytics
 
+Production builds can be configured to send usage events to PostHog's EU ingest
+service. Missing configuration, desktop development, mobile diagnostic builds
+and screenshot capture disable this integration. The app does not create person
+profiles or identify analytics with the installation UUID. A random in-memory
+analytics identifier lasts for the current app launch rather than following a
+named person across launches.
 
-## 2. What we collect remotely (telemetry)
-PID Piper uses two third-party services.
+The disclosure boundary permits only these existing events and fields:
 
-### Sentry (error tracking)
-- Service: <https://sentry.io>
-- Region: EU (Frankfurt)
-- Purpose: Capture unhandled errors and crash reports so we can fix bugs.
-- Data: Stack traces, OS / Electron version, anonymous device id. We do
-  **not** send file paths, log file contents, or personal information.
+- App opened, with app version, broad platform and desktop/mobile surface.
+- Log opened, with Betaflight/INAV decoder choice and an allowed extension category.
+- Successful decoding, with decoder choice and a sample-count band: zero,
+  1–9999, 10000–99999, 100000–999999 or at least one million.
+- A chart or CSV exported, with its fixed format/type.
+- A view changed, with one of the app's fixed analysis-view names.
 
-### PostHog (product analytics)
-- Service: <https://posthog.com>
-- Region: EU
-- Purpose: Aggregate, anonymous usage statistics (e.g. "how many users
-  open a Step Response chart").
-- Data: Anonymous installation id, OS / app version, named events. We
-  explicitly disable autocapture, page-view capture and session recording.
-- We do **not** collect IP addresses, file names, or log contents.
+Each event also identifies the production environment, schema version and whether
+it is a user or system action. Unknown properties are discarded, including SDK
+URL, page-title and referrer fields. Raw firmware headers, filenames, directories,
+log samples, GPS positions, typed text and exact sample counts are not analytics
+fields. Autocapture, page views, session recording, performance capture and
+PostHog exception capture are disabled. IP-based enrichment is disabled in the
+submitted event. The service must nevertheless receive a network address to
+handle a connection; this is not a promise that no IP address reaches network
+or service infrastructure. See <https://posthog.com/privacy>.
 
-## 3. Decoder
-PID Piper decodes Blackbox logs with its own built-in decoder that runs
-entirely on your computer. It makes **no network request to download or run any
-external decoder binary**.
+## Optional error reporting
 
+When configured, production builds can send minimised JavaScript error reports
+to Sentry's EU ingest service. The application filter keeps an error class,
+application module basename and line/column positions, with event ID, time,
+release and severity where available. It withholds free-form error messages,
+source-code lines, complete paths, request URLs/headers/bodies, user identity,
+extra contexts and breadcrumbs. No installation identity is attached. Performance
+tracing, native minidumps, screenshots and native mobile crash reporting are
+disabled because those attachments cannot be covered by the JavaScript filter.
+This limits diagnostic detail. See <https://sentry.io/privacy/>.
 
-## 4. Your rights
-Because we never collect personally identifying information, we cannot
-correlate telemetry events to a specific individual. If you wish to opt out
-entirely, you can:
-- Block outbound traffic to `sentry.io` and `posthog.com` in your firewall, or
-- Use a hosts file / DNS / ad-blocker / firewall to block those endpoints.
+These filters do not retroactively remove data sent by older releases. Previously
+created PostHog person profiles and previous Sentry events require a separate
+provider retention/deletion review. That cleanup has not been performed by this
+source change. Provider retention settings and the absence of historical data
+must not be inferred from a passing build.
 
-## 5. Contact
-For privacy questions, please open an issue on the public GitHub repository.
+## Entitlements and updates
+
+Direct desktop licence checks send the installation UUID and explicit renewal
+choice to the entitlement service. The current request can also include app
+version and distribution information. The service stores licence tier, enabled
+features and issuance/expiry/renewal timestamps under that UUID and returns a
+signed response cached on the device for offline use. A UUID is pseudonymous,
+not anonymous. Entitlement records do not currently have automatic deletion.
+Contact the operator to arrange a record enquiry or deletion without posting
+identifiers or flight logs in a public issue.
+
+Abuse prevention uses short-window hashes of the connection's trusted source IP
+and installation UUID in a separate environment-specific counter table. These
+hashes are pseudonymous and may be linkable to an address. Counters are logically
+expired after their minute window and marked for asynchronous database deletion.
+Cloud expiry is not an immediate physical-erasure guarantee. Application failure
+logs contain a generated correlation ID and a fixed processing-stage label, not
+request bodies, addresses, installation UUIDs or raw provider error text. Hosting
+providers can separately process network/operational logs; deployed retention
+has not been independently verified in this change.
+
+Self-distributed update checks contact the configured release service. Store
+versions use their platform's update service. Those providers receive ordinary
+connection and download information. Store purchase/download handling is subject
+to Apple's, Google's or Microsoft's notices.
+
+All distributed variants also request a public signed app-version policy. This
+request contains no installation UUID, flight data, credentials or user-specific
+query. The host still receives connection metadata such as an IP address. Signed
+policy responses and revision/time counters are cached locally to enforce version
+revocations and bounded offline operation. This policy is independent of licence
+checks and may require an update before the app can be used. See
+[the public privacy notice](https://www.pid-piper.shumil.in/privacy-policy) for
+the current public disclosure. Operational configuration is managed separately.
+
+## Choices and enquiries
+
+A build without telemetry configuration makes no analytics/error-reporting calls.
+There is currently no in-app telemetry preference. Blocking the configured
+telemetry hosts is another device-level option, but can also disable error
+reporting. This proprietary application does not promise public access to its
+source code. For questions about records or privacy rights, contact the address
+above. Do not include flight logs, identifiers or other private information in a
+public GitHub issue. No fixed provider retention or legal compliance certification
+is claimed by this notice.
