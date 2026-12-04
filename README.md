@@ -38,6 +38,10 @@ running locally on your machine.
     <img alt="Download on the Mac App Store" src="./.github/assets/mac-app-store.svg" height="44">
   </a>
   &nbsp;&nbsp;
+  <a href="https://play.google.com/store/apps/details?id=in.shumil.pid_piper">
+    <img alt="Get it on Google Play" src="./.github/assets/google-play.svg" height="44">
+  </a>
+  &nbsp;&nbsp;
   <a href="https://get.microsoft.com/installer/download/9P2TBM5P2JMQ?referrer=appbadge">
     <img alt="Get it from Microsoft Store" src="https://get.microsoft.com/images/en-us%20dark.svg" height="44">
   </a>
