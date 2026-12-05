@@ -1,6 +1,6 @@
 # PID Piper privacy notice
 
-Updated 24 October 2026. This notice describes the current source changes. Older
+Updated 21 November 2026. This notice describes the current source changes. Older
 installed releases can behave differently until updated. PID Piper is a desktop
 and tablet app for analysing Betaflight and INAV Blackbox flight logs. The app is
 operated by ishumilin. Privacy enquiries: pid-piper@shumil.in.
@@ -14,6 +14,17 @@ storage or synchronisation policy. Local settings include language, update
 channel, an installation UUID and cached entitlement responses. Removing the app
 may leave its settings or exported files behind; delete them separately if needed.
 
+Desktop builds keep local support logs in the application's settings directory,
+under `logs/`. Records contain time, severity, fixed diagnostic categories, app
+version/update channel where relevant, and random error reference IDs. They omit
+flight data, filenames, complete paths, installation IDs, URLs, credentials,
+raw error messages and stacks. These files are not automatically uploaded.
+There are at most five files of 1 MiB each. Files expire seven days after creation
+or earlier when rotated. Expired files are removed on startup, on writes and
+hourly while the app runs; an app that is not running cannot delete them.
+Close the app and delete the `logs` directory to remove them sooner. Operating
+system backups and console capture have their own retention settings.
+
 ## Optional usage analytics
 
 Production builds can be configured to send usage events to PostHog's EU ingest
@@ -23,17 +34,21 @@ profiles or identify analytics with the installation UUID. A random in-memory
 analytics identifier lasts for the current app launch rather than following a
 named person across launches.
 
-The disclosure boundary permits only these existing events and fields:
+The app can send these events and fields:
 
 - App opened, with app version, broad platform and desktop/mobile surface.
 - Log opened, with Betaflight/INAV decoder choice and an allowed extension category.
+- Import started, cancelled or failed, without filenames or error details.
+- First non-empty analysis result per imported log, and whether the first result
+  in this launch appeared within five minutes. No per-log identifier is sent.
 - Successful decoding, with decoder choice and a sample-count band: zero,
   1–9999, 10000–99999, 100000–999999 or at least one million.
 - A chart or CSV exported, with its fixed format/type.
 - A view changed, with one of the app's fixed analysis-view names.
 
-Each event also identifies the production environment, schema version and whether
-it is a user or system action. Unknown properties are discarded, including SDK
+Each event includes its occurrence time, source build revision, production
+environment, schema version and whether it is a user or system action. The
+service records when it receives an event. Unknown properties are discarded, including SDK
 URL, page-title and referrer fields. Raw firmware headers, filenames, directories,
 log samples, GPS positions, typed text and exact sample counts are not analytics
 fields. Autocapture, page views, session recording, performance capture and
