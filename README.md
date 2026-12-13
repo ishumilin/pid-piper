@@ -18,7 +18,7 @@ step response, filter performance, throttle spectrograms, and more — all
 running locally on your machine.
 
 <p align="center">
-  <img alt="Platforms" src="https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Linux-blue">
+  <img alt="Platforms" src="https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Linux%20%7C%20iPad%20%7C%20Android-blue">
   <a href="https://github.com/ishumilin/pid-piper/blob/master/LICENSE.md">
     <img alt="License" src="https://img.shields.io/badge/license-Freeware%20(Non--Commercial)-green">
   </a>
@@ -52,26 +52,23 @@ running locally on your machine.
 
 ## ⬇️ Download
 
-Pick the right build for your machine on the
+On macOS, Windows, iPad and Android, install PID Piper from its store with the
+badges above. The stores keep it up to date.
+
+Linux packages are on the
 [Releases page](https://github.com/ishumilin/pid-piper/releases/latest):
 
-| OS | Recommended file |
+| Linux | Recommended file |
 | --- | --- |
-| macOS Apple Silicon | `PID-Piper-x.x.x-mac-arm64.dmg` |
-| macOS Intel | `PID-Piper-x.x.x-mac-x64.dmg` |
-| Windows x64 | `PID-Piper-x.x.x-win-x64-setup.exe` / `PID-Piper-x.x.x-win-x64-setup.msi` |
-| Windows ARM64 | `PID-Piper-x.x.x-win-arm64-setup.exe` / `PID-Piper-x.x.x-win-arm64-setup.msi` |
-| Linux x86_64 — Ubuntu/Debian | `PID-Piper-x.x.x-linux-amd64.deb` |
-| Linux x86_64 — Fedora/RHEL | `PID-Piper-x.x.x-linux-x86_64.rpm` |
-| Linux x86_64 — portable | `PID-Piper-x.x.x-linux-x86_64.AppImage` |
-| Linux ARM64 — Ubuntu/Debian | `PID-Piper-x.x.x-linux-arm64.deb` |
-| Linux ARM64 — Fedora/RHEL | `PID-Piper-x.x.x-linux-aarch64.rpm` |
-| Linux ARM64 — portable | `PID-Piper-x.x.x-linux-arm64.AppImage` |
+| x86_64, Ubuntu/Debian | `PID-Piper-x.x.x-linux-amd64.deb` |
+| x86_64, Fedora/RHEL | `PID-Piper-x.x.x-linux-x86_64.rpm` |
+| x86_64, portable | `PID-Piper-x.x.x-linux-x86_64.AppImage` |
+| ARM64, Ubuntu/Debian | `PID-Piper-x.x.x-linux-arm64.deb` |
+| ARM64, Fedora/RHEL | `PID-Piper-x.x.x-linux-aarch64.rpm` |
+| ARM64, portable | `PID-Piper-x.x.x-linux-arm64.AppImage` |
 
-> **Heads-up:** macOS builds are **signed with an Apple Developer ID and
-> notarized**, so they launch normally — no right-click-Open or `xattr`
-> workaround needed. Windows builds are currently **unsigned**: if SmartScreen
-> warns you, click "More info" → "Run anyway".
+Since 13 December 2026 the releases carry Linux packages only, and the earlier
+releases keep only their Linux files.
 
 
 ### Linux: which package should I download?
@@ -94,15 +91,15 @@ Every release includes:
 
 ```bash
 # Verify GitHub-native provenance attestations
-gh attestation verify ./PID-Piper-<version>-<os>-<arch>.<ext> --owner ishumilin
+gh attestation verify ./PID-Piper-<version>-linux-<arch>.<ext> --owner ishumilin
 
 # Verify cosign signature
 cosign verify-blob \
-  --certificate ./PID-Piper-<version>-<os>-<arch>.<ext>.pem \
-  --signature   ./PID-Piper-<version>-<os>-<arch>.<ext>.sig \
+  --certificate ./PID-Piper-<version>-linux-<arch>.<ext>.pem \
+  --signature   ./PID-Piper-<version>-linux-<arch>.<ext>.sig \
   --certificate-identity-regexp "https://github.com/.*/pid-piper-source/.*" \
   --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
-  ./PID-Piper-<version>-<os>-<arch>.<ext>
+  ./PID-Piper-<version>-linux-<arch>.<ext>
 ```
 
 ## ✨ Features
