@@ -1,6 +1,6 @@
 # PID Piper privacy notice
 
-Updated 21 November 2026. This notice describes the current source changes. Older
+Updated 8 December 2026. This notice describes the current source changes. Older
 installed releases can behave differently until updated. PID Piper is a desktop
 and tablet app for analysing Betaflight and INAV Blackbox flight logs. The app is
 operated by ishumilin. Privacy enquiries: pid-piper@shumil.in.
@@ -37,12 +37,15 @@ named person across launches.
 The app can send these events and fields:
 
 - App opened, with app version, broad platform and desktop/mobile surface.
-- Log opened, with Betaflight/INAV decoder choice and an allowed extension category.
+- Log opened, with an allowed extension category and the firmware family
+  (Betaflight or INAV) when the log identifies it. Versions before 1.2.4 send
+  the decoder chosen in the app instead.
 - Import started, cancelled or failed, without filenames or error details.
 - First non-empty analysis result per imported log, and whether the first result
   in this launch appeared within five minutes. No per-log identifier is sent.
-- Successful decoding, with decoder choice and a sample-count band: zero,
-  1–9999, 10000–99999, 100000–999999 or at least one million.
+- Successful decoding, with the same firmware family or decoder value when
+  present and a sample-count band: zero, 1–9999, 10000–99999, 100000–999999 or
+  at least one million.
 - A chart or CSV exported, with its fixed format/type.
 - A view changed, with one of the app's fixed analysis-view names.
 
